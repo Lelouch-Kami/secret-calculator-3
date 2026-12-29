@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calc-Arcade</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="app">
+        <!-- Calculator View -->
+        <section id="calc-view" class="calculator" aria-label="Calculator">
+            <div id="display" class="display" role="status" aria-live="polite">0</div>
+
+            <div class="keypad">
+                <button type="button" class="btn btn-fn" data-action="clear">C</button>
+                <button type="button" class="btn btn-fn" data-action="backspace">⌫</button>
+                <button type="button" class="btn btn-op" data-value="/">/</button>
+                <button type="button" class="btn btn-op" data-value="*">*</button>
+
+                <button type="button" class="btn" data-value="7">7</button>
+                <button type="button" class="btn" data-value="8">8</button>
+                <button type="button" class="btn" data-value="9">9</button>
+                <button type="button" class="btn btn-op" data-value="-">-</button>
+
+                <button type="button" class="btn" data-value="4">4</button>
+                <button type="button" class="btn" data-value="5">5</button>
+                <button type="button" class="btn" data-value="6">6</button>
+                <button type="button" class="btn btn-op" data-value="+">+</button>
+
+                <button type="button" class="btn" data-value="1">1</button>
+                <button type="button" class="btn" data-value="2">2</button>
+                <button type="button" class="btn" data-value="3">3</button>
+                <button type="button" class="btn btn-eq" data-action="equals">=</button>
+
+                <button type="button" class="btn btn-zero" data-value="0">0</button>
+                <button type="button" class="btn" data-value=".">.</button>
+            </div>
+        </section>
+
+        <!-- Hidden Game View (Shown when secret code triggers) -->
+        <section id="game-view" class="game-view" aria-label="Hidden Game" hidden>
+            <div class="game-header">
+                <h1 id="game-title">Secret Arcade</h1>
+                <div class="game-actions">
+                    <button type="button" id="fullscreen-btn" class="btn btn-fn">Fullscreen</button>
+                    <button type="button" id="back-to-calc" class="btn btn-fn">Back to Calculator</button>
+                </div>
+            </div>
+
+            <div id="game-menu" class="poki-grid" role="group" aria-label="Arcade Games">
+                <button type="button" class="game-card poki-featured" data-game="dodge" aria-label="Neon Dodge">
+                    <div class="game-thumb thumb-dodge">
+                        <span class="thumb-badge">DODGE</span>
+                    </div>
+                    <span class="game-title-overlay">Neon Dodge</span>
+                </button>
+
+                <button type="button" class="game-card" data-game="clicker" aria-label="Reflex Tap">
+                    <div class="game-thumb thumb-tap">
+                        <span class="thumb-badge">TAP</span>
+                    </div>
+                    <span class="game-title-overlay">Reflex Tap</span>
+                </button>
+
+                <button type="button" class="game-card" data-game="https://html5.gamedistribution.com/12d36b63ef9641e685adc28bd3e28999/" aria-label="Emperors on Ice">
+                    <div class="game-thumb thumb-ice">
+                        <span class="thumb-badge">WEB</span>
+                    </div>
+                    <span class="game-title-overlay">Emperors on Ice</span>
+                </button>
+
+                <button type="button" class="game-card" data-game="https://html5.gamedistribution.com/2c28e9be86334bc7b1299a1a18a3f8e9/" aria-label="Micro Pilots">
+                    <div class="game-thumb thumb-pilots">
+                        <span class="thumb-badge">WEB</span>
+                    </div>
+                    <span class="game-title-overlay">Micro Pilots</span>
+                </button>
+            </div>
+
+            <div id="game-stage" class="game-stage">
+                <canvas id="game-canvas" width="360" height="360"></canvas>
+                <iframe
+                    id="game-frame"
+                    title="Embedded Arcade Game"
+                    src=""
+                    hidden
+                    loading="lazy"
+                    allow="fullscreen; gamepad; autoplay"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock"
+                ></iframe>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
