@@ -1,0 +1,259 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #12141d;
+  color: #f4f6fb;
+}
+
+/* Calculator */
+.calculator {
+  width: 320px;
+  background: #1e2230;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.display {
+  background: #11131b;
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 600;
+  text-align: right;
+  padding: 18px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 16px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #2b3042;
+  color: #ffffff;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  background: #383f56;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-fn {
+  background: #3d445c;
+  color: #ff9f9f;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+}
+
+.btn-op {
+  background: #3b4cca;
+}
+
+.btn-op:hover {
+  background: #4c5ee6;
+}
+
+.btn-eq {
+  background: #10b981;
+  color: #06281e;
+  grid-row: span 2;
+}
+
+.btn-eq:hover {
+  background: #14d494;
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+/* Secret Arcade View */
+.game-view {
+  width: min(92vw, 760px);
+  background: #141928;
+  border: 1px solid #28324d;
+  border-radius: 20px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.game-header h1 {
+  font-size: 1.2rem;
+}
+
+.game-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Poki-Style Game Grid */
+.poki-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  grid-auto-rows: 125px;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.game-card {
+  position: relative;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #1d253b;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: #38bdf8;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.game-card.is-active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+}
+
+.poki-featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.game-thumb {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.game-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb-dodge  { background: linear-gradient(135deg, #2563eb, #ec4899); }
+.thumb-tap    { background: linear-gradient(135deg, #059669, #06b6d4); }
+.thumb-ice    { background: linear-gradient(135deg, #0284c7, #a855f7); }
+.thumb-pilots { background: linear-gradient(135deg, #ea580c, #facc15); }
+
+.thumb-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(10, 14, 26, 0.65);
+  color: #ffffff;
+}
+
+.game-title-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 10px 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: left;
+  background: linear-gradient(to top, rgba(9, 12, 22, 0.9), transparent);
+}
+
+/* Game Stage & Fullscreen */
+.game-stage {
+  width: 100%;
+}
+
+#game-canvas {
+  background: #0d0f17;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto;
+}
+
+#game-frame {
+  width: 100%;
+  height: 420px;
+  border: 1px solid #2e364d;
+  border-radius: 10px;
+  background-color: #0d0f17;
+}
+
+#game-stage:fullscreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0d0f17;
+}
+
+.stage-exit-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+}
+
+#game-stage:fullscreen #game-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+#game-stage:fullscreen #game-canvas {
+  width: min(90vw, 90vh);
+  height: min(90vw, 90vh);
+}
+
+@media (max-width: 520px) {
+  .poki-featured {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
